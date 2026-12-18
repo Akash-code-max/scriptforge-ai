@@ -1,10 +1,16 @@
 # ScriptForge AI
 
-**Write for the screen. Fit the clock.** An open-source Codex skill for video creators who need narration, shot cues and a realistic time budget.
+**Write for the screen. Fit the clock.** A free, open-source Codex skill for YouTube scripts, Shorts, Instagram Reels and long-form documentaries. Plan hooks, voiceovers, shot cues and pacing in English, Hindi or Hinglish.
+
+[![Watch the 30-second ScriptForge AI demo](demo-cover.png)](https://akash-code-max.github.io/scriptforge-ai/#demo)
+
+[Watch the 30-second demo](https://akash-code-max.github.io/scriptforge-ai/#demo) · [Download MP4](https://github.com/Akash-code-max/scriptforge-ai/raw/refs/heads/main/scriptforge-demo.mp4)
+
+Follow a Hinglish Short from a 66-word budget to a 59-word script, then check the timing of all four shots.
 
 [Build a video brief](https://akash-code-max.github.io/scriptforge-ai/) · [Read a Short](short.md) · [Read a full tutorial](long.md) · [Explore the workshop](workshop.md)
 
-<img src="studio.svg" width="320" align="right" alt="Storyboard of a cup above a sound editing timeline">
+
 
 ## What you can make
 
