@@ -1,44 +1,76 @@
 # ScriptForge AI
 
-A video writing skill for Codex and agents that read SKILL.md. Turn a brief into recordable lines, shot cues and a timeline you can check before filming.
+**Write for the screen. Fit the clock.** An open-source Codex skill for video creators who need narration, shot cues and a realistic time budget.
 
-[30-second Hinglish Short](short.md) · [Five-minute English tutorial](long.md) · [Skill instructions](SKILL.md)
+[Build a video brief](https://akash-code-max.github.io/scriptforge-ai/) · [Read a Short](short.md) · [Read a full tutorial](long.md) · [Explore the workshop](workshop.md)
 
-## Install in Codex
+<img src="studio.svg" width="320" align="right" alt="Storyboard of a cup above a sound editing timeline">
 
-Copy this repository folder as scriptforge-ai into ~/.codex/skills/ or run the following from your home directory with Git installed.
+## What you can make
 
-    git clone https://github.com/Akash-code-max/scriptforge-ai.git .codex/skills/scriptforge-ai
+- **Shorts and Reels** with a visual opening, one central question and a payoff.
+- **Long-form videos** with chapter budgets, demonstrations, interview slots and callbacks.
+- **Shorter cuts** of existing scripts that keep the context, caveats and creator’s voice.
+- **Production scripts** with separate narration, silent beats and shootable directions, or clean copy for a teleprompter.
 
-Restart Codex and try one of these prompts.
+The browser tool builds a prompt locally. Your AI agent writes the script. The optional Python checker works offline with no extra packages.
 
-> $scriptforge-ai Write a 30-second Hinglish Reel about rescuing a silent tea shoot. Open on an empty cup. Give me three hook options and one timed script.
+<br clear="right">
 
-> $scriptforge-ai Plan a 12-minute faceless documentary about the history of my street. Use my attached interviews. Flag gaps and separate sources from narration.
+## Start in Codex
 
-> $scriptforge-ai Cut this transcript to 45 seconds. Keep the speaker’s caveat and give me clean narration only.
+Run this command from your home directory with Git installed, then restart Codex.
 
-The skill uses your existing agent. The optional timing tool works offline with Python 3.9+ and the standard library.
+```sh
+git clone https://github.com/Akash-code-max/scriptforge-ai.git .codex/skills/scriptforge-ai
+```
 
-## Check a script
+Alternatively, download the repository ZIP and extract it so the skill file is at `~/.codex/skills/scriptforge-ai/SKILL.md`. If you already installed a copy, back up local edits before updating.
 
-From the repository root run
+### Try a brief
 
-    python pace.py short.md --target 30 --wpm 140
-    python pace.py long.md --target 300
-    python -m unittest -v
+> $scriptforge-ai Write a 30-second Hinglish Reel for first-time filmmakers. Open on an empty cup that sounds full. Reserve three seconds for the sound reveal. Use timed Markdown with separate shot cues.
 
-Start each beat with a level-two Markdown heading like the example below. Use MM:SS or HH:MM:SS. Write each spoken paragraph on one VO line. Pause lines reserve seconds without speech. Other body lines are ignored.
+> $scriptforge-ai Write a 12-minute English documentary about the history of my street using my interview notes. Reserve one minute for interview clips. Flag unsupported claims and keep citations outside narration.
 
-    ## 00:00-00:05
-    VO: Who took the key?
-    Pause: 2
-    Picture — Hold on the empty desk.
+> $scriptforge-ai Turn my tutorial into a 45-second Hindi Short in Devanagari. Keep the safety warning. Give me teleprompter copy only.
 
-Exit 0 means every beat fits the estimated pace. Exit 1 means a beat runs over. Exit 2 indicates invalid input or a target mismatch. Positive time is room for breaths or action. The checker counts whitespace-separated words containing letters or numbers. Spell out numbers and rehearse with the actual speaker, especially for mixed languages.
+## From page to edit
 
-## Contribute
+| Example | Length | What to look for |
+| --- | --- | --- |
+| [Chai, two takes](short.md) | 30 seconds | A sound puzzle, four beats and a silent hold |
+| [The vanishing key](long.md) | 5 minutes | Ten scenes, a failed take, a repair and a callback |
 
-Share a reproducible brief and what went wrong. Use material you have permission to share. For timing changes include a unit test and run both examples.
+A beat for the timing checker looks like this.
 
-MIT licensed. Independent community project.
+```text
+## 00:00-00:05
+VO: Who took the key?
+Pause: 2
+Picture — Hold on the empty desk.
+```
+
+At 120 words per minute, four words take two seconds. Add the two-second hold and you have one second left.
+
+## Check pacing locally
+
+Use Python 3.9+ from the repository root.
+
+```sh
+python pace.py short.md --target 30 --wpm 140
+python pace.py long.md --target 300
+python -m unittest -v
+```
+
+- Start at zero. Keep beat headings contiguous in MM:SS or HH:MM:SS. The target is the final timestamp in seconds.
+- Use one unwrapped `VO:` line per spoken paragraph. Use `Pause:` for seconds without narration. Other body lines are ignored.
+- A negative time includes a suggested edit budget. Exit codes are 0 for a fit, 1 for an overrun and 2 for invalid input or a target mismatch.
+
+The checker counts whitespace-separated words containing letters or numbers. Spell out numbers. Use a timed reading for languages without word spaces. Always rehearse before recording.
+
+## Contributing
+
+[Open an issue](https://github.com/Akash-code-max/scriptforge-ai/issues) with a brief, the expected result and what happened. Remove private client material. For timing changes, add a regression test and run both examples. For writing changes, show a before-and-after excerpt.
+
+[MIT license](LICENSE) · Independent community project.

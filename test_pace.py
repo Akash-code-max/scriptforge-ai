@@ -1,6 +1,6 @@
 import unittest
 from pathlib import Path
-from pace import check, seconds
+from pace import check, seconds, advice
 
 
 class PaceTests(unittest.TestCase):
@@ -26,3 +26,19 @@ class PaceTests(unittest.TestCase):
     def test_target(self):
         with self.assertRaises(ValueError):
             check("## 00:00-00:10\nVO: hello", target=20)
+
+    def test_edit_budget(self):
+        self.assertIn("3 words", advice(-1.1, 120))
+        self.assertEqual(advice(0, 120), "")
+
+    def test_reserved_time(self):
+        with self.assertRaises(ValueError):
+            check("## 00:00-00:02\nVO: hello\nPause: 3")
+
+    def test_multiple_speakers(self):
+        rows = check("## 00:00-00:05\nA\nVO: One two\nB\nVO: Three\nPause: 2", 60)
+        self.assertEqual(rows[0][2], 0)
+
+    def test_overlap(self):
+        with self.assertRaises(ValueError):
+            check("## 00:00-00:04\nVO: Hello\n## 00:03-00:05\nVO: World")

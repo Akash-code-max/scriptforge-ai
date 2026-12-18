@@ -45,8 +45,19 @@ def check(text, wpm=140, target=None):
         raise ValueError("No timed speech found")
     if target is not None and target != end:
         raise ValueError(f"Timeline ends at {end}s, expected {target}s")
+    for span, duration, _, pause in beats:
+        if pause > duration:
+            raise ValueError(f"{span} reserved time exceeds beat length")
     return [(span, words, duration - pause - words*60/wpm)
             for span, duration, words, pause in beats]
+
+
+def advice(spare, wpm):
+    """Give a rounded-up edit budget, preserving reserved time."""
+    if spare >= -1e-8:
+        return ""
+    cuts = math.ceil(-spare * wpm / 60 - 1e-10)
+    return f" | trim about {max(1, cuts)} words or extend by {-spare:.2f}s"
 
 
 if __name__ == "__main__":
@@ -60,5 +71,6 @@ if __name__ == "__main__":
     except (ValueError, OSError) as error:
         parser.error(str(error))
     for span, words, spare in rows:
-        print(f"{span}  {words} words  {spare:+.2f}s remaining")
+        print(f"{span}  {words} words  {spare:+.2f}s remaining{advice(spare, args.wpm)}")
+    print(f"{len(rows)} beats | {sum(r[1] for r in rows)} spoken words")
     raise SystemExit(int(any(row[2] < -1e-8 for row in rows)))

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="530" viewBox="0 0 560 530">
+<defs><pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="#c3bfae" opacity=".5"/></pattern><pattern id="ticks" width="20" height="10" patternUnits="userSpaceOnUse"><path d="M1 0v7" stroke="#888"/></pattern></defs>
+<rect width="560" height="530" rx="28" fill="#ebe8db"/><rect width="560" height="530" rx="28" fill="url(#grid)"/>
+<circle cx="300" cy="248" r="196" fill="#ff602d"/>
+<g transform="rotate(-7 280 260)" stroke="#191918" stroke-width="3">
+<rect x="89" y="76" width="376" height="348" rx="15" fill="#191918"/>
+<rect x="80" y="66" width="376" height="348" rx="15" fill="#fffcf1"/>
+<path d="M80 118H456"/><g stroke="none" font-family="monospace" font-weight="bold" fill="#191918" font-size="16"><text x="102" y="98">SHOT 01 / 04</text><text x="324" y="98">00:00–00:06</text></g>
+<rect x="102" y="139" width="332" height="188" rx="6" fill="#ffd8b7"/>
+<path d="M103 278L432 243V325H103Z" stroke="none" fill="#ff9661"/>
+<ellipse cx="283" cy="288" rx="101" ry="15" fill="#191918"/>
+<g transform="rotate(12 262 228)"><path d="M305 206C381 180 377 261 303 256" fill="none" stroke-width="18"/><path d="M305 206C381 180 377 261 303 256" fill="none" stroke="#fffdf1" stroke-width="11"/>
+<path d="M191 190Q196 286 256 289T321 190" fill="#fffcf1"/><ellipse cx="256" cy="190" rx="65" ry="20" fill="#fffdf1"/><ellipse cx="256" cy="190" rx="53" ry="12" fill="#ecc69f"/><path d="M204 220Q221 242 249 243" fill="none"/></g>
+<path d="M169 186l-20 -7m29 -9l-11 -16m190 18l16 -16m-7 29l21 -3" stroke-linecap="round" stroke-width="5"/>
+<text x="105" y="365" font-family="Georgia,serif" font-size="26" font-style="italic" stroke="none">“Cup khaali hai…”</text></g>
+<g transform="translate(135 367) rotate(4)"><rect width="395" height="115" rx="13" fill="#20201e"/><text x="21" y="29" fill="#fff9e7" font-family="monospace" font-size="14">A1  /  POUR.wav</text><path fill="url(#ticks)" d="M20 37H375V47H20Z"/>
+<path stroke="#fea775" stroke-width="4" stroke-linecap="round" d="M21 74v4 M27 69v14 M33 67v18 M39 69v14 M45 56v40 M51 65v22 M57 58v36 M63 52v48 M69 73v6 M75 53v46 M81 58v36 M87 68v16 M93 60v32 M99 70v12 M105 71v10 M111 74v4 M117 73v6 M123 65v22 M129 63v26 M135 69v14 M141 53v46 M147 62v28 M153 60v32 M159 51v50 M165 70v12 M171 56v40 M177 60v32 M183 71v10 M189 65v22 M195 71v10 M201 74v4 M207 69v14 M213 72v8 M219 62v28 M225 59v34 M231 71v10 M237 52v48 M243 60v32 M249 62v28 M255 52v48 M261 69v14 M267 60v32 M273 62v28 M279 73v6 M285 70v12 M291 74v4 M297 71v10 M303 64v24 M309 70v12 M315 60v32 M321 55v42 M327 73v6 M333 51v50 M339 58v36 M345 64v24 M351 54v44 M357 68v16 M363 64v24 M369 66v20"/><path d="M252 0v115" stroke="#ff5828" stroke-width="3"/><path d="M241 0h22l-11 15Z" fill="#ff5828"/></g>
+<circle cx="459" cy="85" r="47" fill="#191918"/><path fill="#fff9ea" d="M448 64l32 21-32 21Z"/></svg>
